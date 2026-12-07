@@ -106,12 +106,6 @@ def plot_results(results, filename="hw4_cumulative_reward.png"):
     plt.show()
 
 def average_score_table(horizons=(25, 100, 1000, 10000, 100000), seeds=range(1, 101)):
-    """Average total reward over seeds, for each method and horizon.
-
-    Rows are the 5 methods, columns are horizons n in `horizons`.
-    Each entry is the mean total attended appointments over `seeds`
-    (default seeds 1-100) in n epochs after warm-up.
-    """
     seeds = list(seeds)
     methods = [
         ("epsilon-greedy (eps=0)", lambda n, seed: epsilon_greedy(0, n_trials=n, seed=seed)),
